@@ -65,6 +65,7 @@ jobs:
           git checkout -b chore/refresh-benchmarks
           git add src/data/benchmarks.json
           git commit -m "chore: refresh benchmarks.json from models.dev"
+          git fetch origin '+refs/heads/chore/refresh-benchmarks:refs/remotes/origin/chore/refresh-benchmarks' || true
           git push --force-with-lease origin chore/refresh-benchmarks
 
           EXISTING=$(gh pr list --head chore/refresh-benchmarks --state open --json number --jq '.[0].number // empty')
